@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  --green-light:  #c8e86e;
+  --green-mid:    #8fbb42;
+  --green-darker: #1c2710;
+  --cream:        #f5f0e8;
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body:    'DM Sans', sans-serif;
+}
+
+/* ── HEADER ── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(30, 42, 15, 0.72);
+  backdrop-filter: blur(18px) saturate(1.6);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  border-bottom: 1px solid rgba(200, 232, 110, 0.15);
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.18);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+/* ── LOGO ── */
+.logo-mark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logo-icon {
+  color: var(--green-light);
+  font-size: 20px;
+  display: inline-block;
+  animation: spin-slow 8s linear infinite;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--cream);
+}
+
+/* ── NAV ── */
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.nav-link {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: rgba(245, 240, 232, 0.7);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 8px;
+  transition: color 0.25s, background 0.25s;
+}
+
+.nav-link:hover {
+  color: var(--green-light);
+  background: rgba(200, 232, 110, 0.08);
+}
+
+/* ── SIGN IN BUTTON ── */
+.signin-btn {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--green-darker);
+  background: linear-gradient(135deg, var(--green-light), var(--green-mid));
+  border: none;
+  border-radius: 10px;
+  padding: 9px 22px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.22s, box-shadow 0.22s, filter 0.22s;
+}
+
+.signin-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(143, 187, 66, 0.45);
+  filter: brightness(1.08);
+}
+
+/* ── MOBILE HAMBURGER ── */
+.mobile-menu-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  margin-left: auto;
+}
+
+.mobile-menu-btn span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--cream);
+  border-radius: 2px;
+  transition: 0.3s;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  .header-nav  { display: none; }
+  .signin-btn  { display: none; }
+  .mobile-menu-btn { display: flex; }
+}
+
+@media (max-width: 560px) {
+  .header-inner { padding: 0 20px; }
+}

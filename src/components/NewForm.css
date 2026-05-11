@@ -1,0 +1,474 @@
+/* ══════════════════════════════════════════
+   GOOGLE FONTS
+══════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ══════════════════════════════════════════
+   CSS VARIABLES
+══════════════════════════════════════════ */
+:root {
+  --green-light:  #c8e86e;
+  --green-mid:    #8fbb42;
+  --green-deep:   #5a7a28;
+  --green-dark:   #2f3d16;
+  --green-darker: #1c2710;
+  --cream:        #f5f0e8;
+  --orange:       #ff8a00;
+  --orange-hot:   #ff6500;
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body:    'DM Sans', sans-serif;
+}
+
+/* ══════════════════════════════════════════
+   RESET & BASE
+══════════════════════════════════════════ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ══════════════════════════════════════════
+   PAGE WRAPPER
+══════════════════════════════════════════ */
+.page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #dce6b7;
+  overflow-x: hidden;
+}
+
+/* ══════════════════════════════════════════
+   MAIN BODY
+══════════════════════════════════════════ */
+.body {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px 20px;
+}
+
+/* ══════════════════════════════════════════
+   CONTAINER CARD
+══════════════════════════════════════════ */
+.container {
+  width: 100%;
+  max-width: 1020px;
+  background: linear-gradient(
+    140deg,
+    #b7e34b 0%,
+    #93bc4e 38%,
+    #6b8c46 72%,
+    #4a6530 100%
+  );
+  border-radius: 28px;
+  overflow: hidden;
+  display: flex;
+  position: relative;
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.22),
+    0 0 0 1px rgba(255,255,255,0.12) inset,
+    0 4px 0 rgba(255,255,255,0.18) inset;
+  animation: card-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(30px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Decorative noise overlay */
+.container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.5;
+  z-index: 0;
+}
+
+/* ══════════════════════════════════════════
+   LEFT SECTION
+══════════════════════════════════════════ */
+.left-section {
+  width: 56%;
+  padding: 32px 40px 32px 44px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  animation: slide-in-left 0.8s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.small-title {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  color: rgba(47, 61, 22, 0.7);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.06;
+  color: var(--green-darker);
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+}
+
+/* ── FORM ── */
+form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.input-box {
+  margin-bottom: 10px;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 11px 18px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.68);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--green-darker);
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+  backdrop-filter: blur(6px);
+}
+
+.input-box input::placeholder {
+  color: rgba(47, 61, 22, 0.45);
+}
+
+.input-box input:focus {
+  border-color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.25),
+    0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* ── GENDER RADIO ── */
+.gender-box {
+  margin-bottom: 10px;
+}
+
+.gender-label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(47, 61, 22, 0.65);
+  margin-bottom: 8px;
+}
+
+.radio-group {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(6px);
+  transition: background 0.22s, border-color 0.22s, box-shadow 0.22s, transform 0.18s;
+  user-select: none;
+}
+
+.radio-option:hover {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(255, 255, 255, 0.75);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Hide native radio */
+.radio-option input[type='radio'] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Custom radio dot */
+.radio-custom {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(47, 61, 22, 0.4);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.22s, background 0.22s, box-shadow 0.22s;
+  position: relative;
+}
+
+.radio-custom::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity 0.22s, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Checked state */
+.radio-option input[type='radio']:checked ~ .radio-custom {
+  border-color: var(--orange);
+  background: rgba(255, 138, 0, 0.12);
+  box-shadow: 0 0 0 3px rgba(255, 138, 0, 0.2);
+}
+
+.radio-option input[type='radio']:checked ~ .radio-custom::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.radio-option:has(input[type='radio']:checked) {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(255, 138, 0, 0.5);
+  box-shadow: 0 4px 14px rgba(255, 138, 0, 0.15);
+}
+
+.radio-text {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--green-darker);
+  letter-spacing: 0.3px;
+}
+
+/* ── CTA BUTTON ── */
+.cta-btn {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 32px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ff9a20, var(--orange-hot));
+  color: white;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+  box-shadow: 0 6px 24px rgba(255, 101, 0, 0.35);
+  width: 100%;
+}
+
+.cta-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.cta-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(255, 101, 0, 0.5);
+}
+
+.cta-btn:hover::before {
+  opacity: 1;
+}
+
+.cta-btn:active {
+  transform: translateY(-1px);
+}
+
+.btn-arrow {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.25s;
+}
+
+.cta-btn:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* ══════════════════════════════════════════
+   RIGHT SECTION
+══════════════════════════════════════════ */
+.right-section {
+  width: 44%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Decorative circles */
+.right-section::before {
+  content: '';
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 50%;
+  top: -80px;
+  right: -80px;
+  pointer-events: none;
+}
+
+.right-section::after {
+  content: '';
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+  bottom: 60px;
+  left: -40px;
+  pointer-events: none;
+}
+
+.image-glow {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 260px;
+  height: 120px;
+  background: radial-gradient(ellipse, rgba(255,138,0,0.25) 0%, transparent 70%);
+  filter: blur(20px);
+  z-index: 1;
+}
+
+.right-section img {
+  width: 88%;
+  max-width: 390px;
+  z-index: 2;
+  object-fit: contain;
+  position: relative;
+  animation: float 4.5s ease-in-out infinite;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.22));
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE — TABLET (≤ 960px)
+══════════════════════════════════════════ */
+@media (max-width: 960px) {
+
+  .container {
+    flex-direction: column;
+    min-height: unset;
+    border-radius: 22px;
+  }
+
+  .left-section,
+  .right-section {
+    width: 100%;
+  }
+
+  .left-section {
+    padding: 40px 36px;
+  }
+
+  h1 {
+    font-size: 40px;
+  }
+
+  .right-section {
+    min-height: 300px;
+    padding-top: 24px;
+  }
+
+  .right-section img {
+    width: 70%;
+  }
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE — MOBILE (≤ 560px)
+══════════════════════════════════════════ */
+@media (max-width: 560px) {
+
+  .body {
+    padding: 24px 14px;
+  }
+
+  .left-section {
+    padding: 30px 24px;
+  }
+
+  h1 {
+    font-size: 32px;
+    margin-bottom: 26px;
+  }
+
+  .radio-group {
+    gap: 8px;
+  }
+
+  .radio-option {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  .right-section {
+    min-height: 240px;
+  }
+
+  .right-section img {
+    width: 78%;
+  }
+
+  .cta-btn {
+    font-size: 13px;
+    padding: 15px 24px;
+  }
+}
