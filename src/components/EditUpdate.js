@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import './NewForm.css'
 import User from '../images/img1.png'
 import { useDispatch, useSelector } from 'react-redux'
-import { updateUser } from '../Redux/features/UserDetailSlice'
+import { readUser, updateUser } from '../Redux/features/UserDetailSlice'
 import { useNavigate, useParams } from 'react-router-dom'
 
 function EditUpdate() {
@@ -13,21 +13,24 @@ function EditUpdate() {
     gender: "",
     email: ""
   });
-  const { user, location } = useSelector((state) => state.app);
+  const { user } = useSelector((state) => state.app);
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { id } = useParams();
 
+  // The store is empty after a refresh or when opening the link directly
   useEffect(() => {
-
-    if (id) {
-      const singleUser = user.filter(
-        (ele) => ele.id === id
-      );
-      setupdateFormData(singleUser[0]);
+    if (user.length === 0) {
+      dispatch(readUser());
     }
+  }, [dispatch, user.length]);
 
-  }, []);
+  useEffect(() => {
+    const singleUser = user.find((ele) => ele.id === id);
+    if (singleUser) {
+      setupdateFormData(singleUser);
+    }
+  }, [id, user]);
 
   const getData = (e) => {
     setupdateFormData({ ...updateFormData, [e.target.name]: e.target.value })
